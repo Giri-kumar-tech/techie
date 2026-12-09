@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile Builder | Academic Records &amp; Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Top Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">SP</div>
+          <div>
+            <h1 class="brand-title">EduProfile</h1>
+            <p class="brand-subtitle">Student Academic Profile &amp; Record System</p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span class="badge badge-term">Academic Year 2026–2027</span>
+          <span class="badge badge-mode">HTML &amp; CSS Portal</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container main-layout">
+      <!-- Left Column: Student Profile Creation Form -->
+      <section class="card form-card" aria-labelledby="form-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="form-heading">Create Student Profile</h2>
+            <p class="card-description">
+              Enter student details, subject marks, attendance record, and faculty remarks.
+            </p>
+          </div>
+          <span class="pill pill-primary">Profile Form</span>
+        </div>
+
+        <form class="profile-form" action="#" method="post">
+          <!-- 1. Basic Student Information -->
+          <fieldset class="form-section">
+            <legend class="section-legend">Student Information</legend>
+            <div class="form-grid">
+              <div class="form-group form-group-full">
+                <label for="student-name">Student Name: <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="student-name"
+                  name="student_name"
+                  placeholder="Enter full student name (e.g., K Giri Kumar)"
+                  value="K Giri Kumar"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="student-id">Student ID / Roll No:</label>
+                <input
+                  type="text"
+                  id="student-id"
+                  name="student_id"
+                  placeholder="e.g., STU-2026-042"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="student-class">Class / Program:</label>
+                <select id="student-class" name="student_class" required>
+                  <option value="">Select class or program</option>
+                  <option value="grade-10">Grade 10 — Science &amp; Tech</option>
+                  <option value="grade-11">Grade 11 — Computer Science</option>
+                  <option value="grade-12" selected>Grade 12 — Honors Track</option>
+                  <option value="undergrad">Undergraduate — B.Sc. CS</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="student-email">Student / Guardian Email:</label>
+                <input
+                  type="email"
+                  id="student-email"
+                  name="student_email"
+                  placeholder="student@academy.edu"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="section">Section / Batch:</label>
+                <input
+                  type="text"
+                  id="section"
+                  name="section"
+                  placeholder="e.g., Section A"
+                >
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 2. Subject Marks -->
+          <fieldset class="form-section">
+            <legend class="section-legend">Academic Marks</legend>
+            <div class="table-responsive">
+              <table class="marks-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Subject</th>
+                    <th scope="col">Max Marks</th>
+                    <th scope="col">Marks Obtained</th>
+                    <th scope="col">Grade</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <label for="mark-math" class="subject-label">Mathematics</label>
+                    </td>
+                    <td class="text-muted">100</td>
+                    <td>
+                      <input
+                        type="number"
+                        id="mark-math"
+                        name="marks_math"
+                        min="0"
+                        max="100"
+                        value="92"
+                        class="input-compact"
+                      >
+                    </td>
+                    <td><span class="grade-tag grade-a">A+</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <label for="mark-science" class="subject-label">Science</label>
+                    </td>
+                    <td class="text-muted">100</td>
+                    <td>
+                      <input
+                        type="number"
+                        id="mark-science"
+                        name="marks_science"
+                        min="0"
+                        max="100"
+                        value="87"
+                        class="input-compact"
+                      >
+                    </td>
+                    <td><span class="grade-tag grade-a">A</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <label for="mark-english" class="subject-label">English Literature</label>
+                    </td>
+                    <td class="text-muted">100</td>
+                    <td>
+                      <input
+                        type="number"
+                        id="mark-english"
+                        name="marks_english"
+                        min="0"
+                        max="100"
+                        value="84"
+                        class="input-compact"
+                      >
+                    </td>
+                    <td><span class="grade-tag grade-b">A</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <label for="mark-cs" class="subject-label">Computer Science</label>
+                    </td>
+                    <td class="text-muted">100</td>
+                    <td>
+                      <input
+                        type="number"
+                        id="mark-cs"
+                        name="marks_cs"
+                        min="0"
+                        max="100"
+                        value="96"
+                        class="input-compact"
+                      >
+                    </td>
+                    <td><span class="grade-tag grade-a">A+</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <label for="mark-history" class="subject-label">Social Studies</label>
+                    </td>
+                    <td class="text-muted">100</td>
+                    <td>
+                      <input
+                        type="number"
+                        id="mark-history"
+                        name="marks_history"
+                        min="0"
+                        max="100"
+                        value="79"
+                        class="input-compact"
+                      >
+                    </td>
+                    <td><span class="grade-tag grade-c">B+</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </fieldset>
+
+          <!-- 3. Attendance Record -->
+          <fieldset class="form-section">
+            <legend class="section-legend">Attendance Record</legend>
+            <div class="form-grid form-grid-3">
+              <div class="form-group">
+                <label for="total-days">Total Working Days:</label>
+                <input
+                  type="number"
+                  id="total-days"
+                  name="total_days"
+                  min="1"
+                  max="365"
+                  value="180"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="days-present">Days Present:</label>
+                <input
+                  type="number"
+                  id="days-present"
+                  name="days_present"
+                  min="0"
+                  max="365"
+                  value="168"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="days-absent">Days Absent:</label>
+                <input
+                  type="number"
+                  id="days-absent"
+                  name="days_absent"
+                  min="0"
+                  max="365"
+                  value="12"
+                >
+              </div>
+            </div>
+
+            <div class="form-grid form-grid-2 attendance-extra">
+              <div class="form-group">
+                <label for="attendance-status">Attendance Standing:</label>
+                <select id="attendance-status" name="attendance_status">
+                  <option value="eligible" selected>Eligible (Above 75%)</option>
+                  <option value="warning">Borderline (65%–74%)</option>
+                  <option value="shortage">Shortage (Below 65%)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="leave-notes">Leave / Excuse Notes:</label>
+                <input
+                  type="text"
+                  id="leave-notes"
+                  name="leave_notes"
+                  placeholder="e.g., 2 medical leaves approved"
+                >
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 4. Remarks -->
+          <fieldset class="form-section">
+            <legend class="section-legend">Faculty Remarks</legend>
+
+            <div class="form-group">
+              <span class="field-label">Conduct &amp; Participation Rating:</span>
+              <div class="rating-pills" role="radiogroup" aria-label="Conduct rating">
+                <label class="rating-option">
+                  <input type="radio" name="conduct_rating" value="excellent" checked>
+                  <span>Excellent</span>
+                </label>
+                <label class="rating-option">
+                  <input type="radio" name="conduct_rating" value="good">
+                  <span>Good</span>
+                </label>
+                <label class="rating-option">
+                  <input type="radio" name="conduct_rating" value="satisfactory">
+                  <span>Satisfactory</span>
+                </label>
+                <label class="rating-option">
+                  <input type="radio" name="conduct_rating" value="needs-improvement">
+                  <span>Needs Focus</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="teacher-remark">Detailed Remark for Student:</label>
+              <textarea
+                id="teacher-remark"
+                name="teacher_remark"
+                rows="4"
+                placeholder="Write constructive feedback on academic progress, class participation, and areas of improvement..."
+              ></textarea>
+            </div>
+          </fieldset>
+
+          <!-- Form Buttons -->
+          <div class="form-actions">
+            <button type="reset" class="btn btn-secondary">Clear Form</button>
+            <button type="submit" class="btn btn-primary">Save Student Profile</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Column: Student Profile Summary Card (Static Preview) -->
+      <aside class="card preview-card" aria-labelledby="preview-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="preview-heading">Profile Summary</h2>
+            <p class="card-description">Sample formatted student record layout</p>
+          </div>
+          <span class="pill pill-neutral">Sample Preview</span>
+        </div>
+
+        <!-- Student Identity Banner -->
+        <div class="student-banner">
+          <div class="avatar" aria-hidden="true">KG</div>
+          <div class="student-meta">
+            <p class="student-label">Student Name:</p>
+            <h3 class="student-name-display">K Giri Kumar</h3>
+            <p class="student-sub">ID: STU-2026-042 &bull; Grade 12 (Section A)</p>
+          </div>
+        </div>
+
+        <!-- Marks Progress Breakdown -->
+        <div class="preview-block">
+          <div class="block-title-row">
+            <h4>Marks Overview</h4>
+            <span class="score-highlight">438 / 500 (87.6%)</span>
+          </div>
+
+          <div class="progress-list">
+            <div class="progress-item">
+              <div class="progress-label">
+                <span>Mathematics</span>
+                <span>92%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill fill-indigo" style="width: 92%;"></div>
+              </div>
+            </div>
+
+            <div class="progress-item">
+              <div class="progress-label">
+                <span>Computer Science</span>
+                <span>96%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill fill-emerald" style="width: 96%;"></div>
+              </div>
+            </div>
+
+            <div class="progress-item">
+              <div class="progress-label">
+                <span>Science</span>
+                <span>87%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill fill-indigo" style="width: 87%;"></div>
+              </div>
+            </div>
+
+            <div class="progress-item">
+              <div class="progress-label">
+                <span>English Literature</span>
+                <span>84%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill fill-sky" style="width: 84%;"></div>
+              </div>
+            </div>
+
+            <div class="progress-item">
+              <div class="progress-label">
+                <span>Social Studies</span>
+                <span>79%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill fill-amber" style="width: 79%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attendance Visual Ring -->
+        <div class="preview-block">
+          <div class="block-title-row">
+            <h4>Attendance Summary</h4>
+            <span class="status-chip status-good">Eligible</span>
+          </div>
+
+          <div class="attendance-visual">
+            <div class="attendance-ring" role="img" aria-label="93.3 percent attendance">
+              <div class="ring-inner">
+                <span class="ring-value">93.3%</span>
+                <span class="ring-caption">Present</span>
+              </div>
+            </div>
+
+            <dl class="attendance-stats">
+              <div class="stat-row">
+                <dt>Total Days</dt>
+                <dd>180</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Days Present</dt>
+                <dd class="text-emerald">168</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Days Absent</dt>
+                <dd class="text-rose">12</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Remarks Card -->
+        <div class="preview-block">
+          <div class="block-title-row">
+            <h4>Advisor Remark</h4>
+            <span class="status-chip status-excellent">Excellent</span>
+          </div>
+          <blockquote class="remark-box">
+            "Consistent analytical problem-solving in Mathematics and Computer Science. Shows strong lab teamwork and timely project submissions. Recommended to explore advanced coding workshops."
+            <footer class="remark-author">— Prof. M. Kapoor, Class Advisor</footer>
+          </blockquote>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Separate Chat Box Section at the Bottom of the Page -->
+    <section class="container chat-section" aria-label="Separate Student and Advisor Chat Box">
+      <details class="chat-box" open>
+        <summary class="chat-header">
+          <div class="chat-title-group">
+            <span class="online-dot" aria-hidden="true"></span>
+            <div>
+              <h2 class="chat-title">Student &amp; Mentor Chat Box</h2>
+              <p class="chat-subtitle">Direct discussion for marks, attendance queries &amp; remarks</p>
+            </div>
+          </div>
+          <span class="chat-toggle-label">Collapse / Expand</span>
+        </summary>
+
+        <div class="chat-body">
+          <div class="chat-messages">
+            <div class="message message-incoming">
+              <div class="msg-avatar" aria-hidden="true">MK</div>
+              <div class="msg-bubble">
+                <div class="msg-meta">
+                  <strong>Prof. M. Kapoor</strong>
+                  <time datetime="10:15">10:15 AM</time>
+                </div>
+                <p>
+                  Hello! I have updated K Giri Kumar's midterm marks and attendance summary on the student profile. Please review the Computer Science and Mathematics scores.
+                </p>
+              </div>
+            </div>
+
+            <div class="message message-outgoing">
+              <div class="msg-bubble">
+                <div class="msg-meta">
+                  <strong>K Giri Kumar</strong>
+                  <time datetime="10:18">10:18 AM</time>
+                </div>
+                <p>
+                  Thank you, Professor! Could you also confirm if the two medical leave days in October are reflected in the attendance count?
+                </p>
+              </div>
+              <div class="msg-avatar msg-avatar-student" aria-hidden="true">KG</div>
+            </div>
+
+            <div class="message message-incoming">
+              <div class="msg-avatar" aria-hidden="true">MK</div>
+              <div class="msg-bubble">
+                <div class="msg-meta">
+                  <strong>Prof. M. Kapoor</strong>
+                  <time datetime="10:21">10:21 AM</time>
+                </div>
+                <p>
+                  Yes, approved leaves are noted in the record and overall attendance remains comfortably at 93.3%. Let me know if you need any further remarks added.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <form class="chat-input-form" action="#" method="post">
+            <label for="chat-message-input" class="sr-only">Write a chat message</label>
+            <input
+              type="text"
+              id="chat-message-input"
+              name="chat_message"
+              placeholder="Write a message about marks, attendance, or remarks..."
+              required
+            >
+            <button type="submit" class="btn btn-primary btn-send">Send Message</button>
+          </form>
+        </div>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; 2026 EduProfile Academic Portal &bull; Built with Pure HTML &amp; CSS</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
